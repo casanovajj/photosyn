@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Photosynthesis!</title>
+    <!-- Importing a playful, thick font for a kid-friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header displaying the main title and sub-instruction -->
+        <header>
+            <h1>🌱 The Magic of Photosynthesis ☀️</h1>
+            <p id="instruction-text">Welcome! Let's grow a plant and learn how it makes its own food.</p>
+        </header>
+
+        <main>
+            <!-- The visual interactive scene -->
+            <div class="scene">
+                <!-- Sky environment -->
+                <div class="sky" id="sky">
+                    <div class="sun" id="sun">
+                        <div class="sun-rays"></div>
+                    </div>
+                    <div class="cloud cloud-1"></div>
+                    <div class="cloud cloud-2"></div>
+                </div>
+                
+                <!-- Container for rain drop animation -->
+                <div class="rain-container" id="rain-container"></div>
+                
+                <!-- The plant itself -->
+                <div class="plant-container">
+                    <!-- The tiny seed, hidden initially -->
+                    <div class="seed" id="seed"></div>
+                    
+                    <!-- The roots going down -->
+                    <div class="roots" id="roots"></div>
+                    
+                    <!-- Stem and leaves -->
+                    <div class="stem-wrapper" id="stem-wrapper">
+                        <div class="stem" id="stem"></div>
+                        <div class="leaf left" id="leaf-left"></div>
+                        <div class="leaf right" id="leaf-right"></div>
+                    </div>
+
+                    <!-- Containers for particle magic -->
+                    <div class="particles" id="water-particles"></div>
+                    <div class="particles" id="food-particles"></div>
+                    <div class="particles" id="o2-particles"></div>
+                </div>
+
+                <!-- Ground/Soil -->
+                <div class="soil">
+                    <div class="soil-top"></div>
+                    <div class="soil-bottom"></div>
+                </div>
+
+                <!-- Explanation Bubble pops up with fun facts -->
+                <div class="info-bubble" id="info-bubble">
+                    Let's begin by planting a tiny seed in the soil.
+                </div>
+            </div>
+
+            <!-- Interactivity buttons -->
+            <div class="controls">
+                <button id="action-btn" class="btn primary">Plant Seed</button>
+            </div>
+            
+            <!-- Progress indicator to show clear stages to the user -->
+            <div class="progress-bar">
+                <div class="progress-step active">Start</div>
+                <div class="progress-step">Seed</div>
+                <div class="progress-step">Water</div>
+                <div class="progress-step">Sunlight</div>
+                <div class="progress-step">Roots</div>
+                <div class="progress-step">Food</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Our game logic script -->
+    <script src="script.js"></script>
+</body>
+</html>

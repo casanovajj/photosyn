@@ -1,0 +1,467 @@
+/* style.css */
+/* Uses custom properties for easy color management */
+:root {
+    --sky-color: #81D4FA; /* bright kid-friendly blue */
+    --soil-top: #795548;
+    --soil-bottom: #5D4037;
+    --leaf-color: #66BB6A;
+    --stem-color: #4CAF50;
+    --sun-color: #FFEA00;
+    --text-main: #37474F;
+    --btn-color: #FFA726;
+    --btn-hover: #FF9800;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+    background-color: #E8F5E9; /* Soft green tint in background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+/* Main App Wrapper */
+.app-container {
+    background: white;
+    width: 90vw;
+    max-width: 900px;
+    height: 90vh;
+    max-height: 800px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    border: 4px solid #fff;
+}
+
+header {
+    text-align: center;
+    padding: 20px 20px 10px 20px;
+    background: #fff;
+    z-index: 10;
+}
+
+h1 {
+    margin: 0 0 5px 0;
+    color: #388E3C;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 0px rgba(0,0,0,0.05);
+}
+
+#instruction-text {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #607D8B;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Scene Setup */
+.scene {
+    flex: 1;
+    position: relative;
+    background: var(--sky-color);
+    display: flex;
+    flex-direction: column;
+    transition: background 1s ease;
+}
+
+.sky {
+    flex: 3;
+    position: relative;
+}
+
+.soil {
+    height: 120px; /* fixed height for soil */
+    background: var(--soil-top);
+    position: relative;
+    border-top: 10px solid #6D4C41;
+}
+
+.soil-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--soil-bottom);
+}
+
+/* Elements: Sky */
+.sun {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    width: 90px;
+    height: 90px;
+    background: var(--sun-color);
+    border-radius: 50%;
+    box-shadow: 0 0 30px var(--sun-color);
+    opacity: 0.2; /* Dims when not active */
+    transform: translateY(-80px);
+    transition: all 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sun.active {
+    opacity: 1;
+    transform: translateY(0);
+    animation: sun-glow 3s infinite alternate;
+}
+
+@keyframes sun-glow {
+    0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 40px var(--sun-color); }
+    100% { transform: scale(1.05) rotate(10deg); box-shadow: 0 0 60px var(--sun-color); }
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.9;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+}
+.cloud-1 {
+    width: 140px;
+    height: 45px;
+    top: 50px;
+    left: -150px;
+    animation: float 25s linear infinite;
+}
+.cloud-1::before, .cloud-1::after {
+    content: ''; position: absolute; background: white; border-radius: 50%;
+}
+.cloud-1::before { width: 60px; height: 60px; top: -25px; left: 20px; }
+.cloud-1::after { width: 50px; height: 50px; top: -15px; right: 20px; }
+
+.cloud-2 {
+    width: 120px;
+    height: 40px;
+    top: 100px;
+    right: -150px;
+    animation: float-reverse 20s linear infinite;
+}
+.cloud-2::before, .cloud-2::after {
+    content: ''; position: absolute; background: white; border-radius: 50%;
+}
+.cloud-2::before { width: 50px; height: 50px; top: -20px; left: 15px; }
+.cloud-2::after { width: 45px; height: 45px; top: -15px; right: 15px; }
+
+@keyframes float {
+    from { transform: translateX(-10vw); }
+    to { transform: translateX(110vw); }
+}
+@keyframes float-reverse {
+    from { transform: translateX(10vw); }
+    to { transform: translateX(-110vw); }
+}
+
+/* Elements: Rain & Water */
+.rain-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+.drop {
+    position: absolute;
+    width: 4px; height: 18px;
+    background: #4FC3F7;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+@keyframes rain-fall {
+    0% { transform: translateY(0); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(400px); opacity: 0; }
+}
+
+/* Elements: Plant */
+.plant-container {
+    position: absolute;
+    bottom: 120px; /* Aligns right at the top edge of soil */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 200px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.seed {
+    position: absolute;
+    bottom: -30px; /* Deep in soil */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px; height: 15px;
+    background: #BCAAA4;
+    border: 2px solid #8D6E63;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 1s, bottom 1s;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3);
+}
+
+.seed.visible { opacity: 1; }
+
+.roots {
+    position: absolute;
+    bottom: -80px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 0px;
+    /* A quick way to make roots */
+    background-image: radial-gradient(circle at center, #FFCC80 2px, transparent 2px), radial-gradient(circle at center, #FFCC80 2px, transparent 2px);
+    background-size: 15px 15px;
+    background-position: 0 0, 7px 7px;
+    transition: height 2s ease;
+    opacity: 0;
+}
+.roots.visible {
+    opacity: 1;
+    height: 60px;
+}
+
+.stem-wrapper {
+    position: absolute;
+    bottom: -10px; /* Slight overlap into soil */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%; height: 200px;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 0%;
+    background: var(--stem-color);
+    border-radius: 7px;
+    transition: height 2s ease-in-out;
+    box-shadow: inset -4px 0 5px rgba(0,0,0,0.1);
+}
+
+.stem.small { height: 30px; }
+.stem.large { height: 160px; }
+
+.leaf {
+    position: absolute;
+    width: 50px; height: 30px;
+    background: var(--leaf-color);
+    border-radius: 0 30px 0 30px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 1s ease-in-out;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.15);
+}
+
+.leaf.left {
+    bottom: 50px;
+    right: 50%;
+    transform-origin: bottom right;
+}
+.leaf.right {
+    bottom: 90px;
+    left: 50%;
+    transform-origin: bottom left;
+    border-radius: 30px 0 30px 0;
+}
+
+.leaf.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+.leaf.left.visible { animation: gentle-wave-left 4s infinite ease-in-out 1s; }
+.leaf.right.visible { animation: gentle-wave-right 4s infinite ease-in-out 1s; }
+
+@keyframes gentle-wave-left {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.05) rotate(5deg); }
+}
+@keyframes gentle-wave-right {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.05) rotate(-5deg); }
+}
+
+/* Info Bubble */
+.info-bubble {
+    position: absolute;
+    top: 40%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    font-size: 1.2rem;
+    text-align: center;
+    max-width: 80%;
+    border: 3px dashed #FFA726;
+    opacity: 0;
+    color: #E65100;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20;
+    pointer-events: none;
+}
+.info-bubble.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Controls */
+.controls {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background: #fff;
+    z-index: 10;
+}
+
+.btn {
+    padding: 15px 45px;
+    font-size: 1.5rem;
+    font-family: inherit;
+    border: none;
+    border-radius: 50px;
+    background: var(--btn-color);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 0px #F57C00, 0 10px 15px rgba(255, 152, 0, 0.4);
+    transition: all 0.1s;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0px 0px #F57C00, 0 2px 5px rgba(255, 152, 0, 0.4);
+}
+
+/* Progress Bar */
+.progress-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px 25px 40px;
+    background: #FAFAFA;
+    border-top: 1px solid #EEEEEE;
+    font-weight: 600;
+    color: #B0BEC5;
+}
+
+.progress-step {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    transition: color 0.3s;
+    font-size: 1rem;
+}
+
+.progress-step::after {
+    content: ''; position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    width: 60%; height: 4px;
+    background: #CFD8DC;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.progress-step.active {
+    color: #4CAF50;
+}
+
+.progress-step.active::after {
+    background: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+/* Animations for Water Travel and Photosynthesis */
+.water-particle {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: #29B6F6;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 5px #29B6F6;
+}
+
+@keyframes water-flow {
+    0% { transform: translate(-50%, 0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(-50%, -180px); opacity: 0; } /* negative Y is UP */
+}
+
+/* Float labels */
+.float-label {
+    position: absolute;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    background: rgba(0,0,0,0.6);
+    padding: 6px 12px;
+    border-radius: 12px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    pointer-events: none;
+    animation: floatUp forwards;
+    white-space: nowrap;
+    z-index: 30;
+    border: 2px solid white;
+}
+
+@keyframes floatUp {
+    0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+    15% { transform: translate(-50%, -10px) scale(1.1); opacity: 1; }
+    85% { transform: translate(-50%, -40px) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50px) scale(0.8); opacity: 0; }
+}
+
+/* Cute sugar blocks */
+.sugar-particle {
+    position: absolute;
+    width: 14px; height: 14px;
+    background: #FFD54F;
+    border: 2px solid #FFC107;
+    border-radius: 4px;
+    opacity: 0;
+}
+
+@keyframes sugar-pop {
+    0% { transform: scale(0) translate(0,0) rotate(0deg); opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: scale(1.5) translate(var(--tx), var(--ty)) rotate(45deg); opacity: 0; }
+}
+
+/* Cute bubbles */
+.o2-particle {
+    position: absolute;
+    width: 12px; height: 12px;
+    background: #E1F5FE;
+    border: 2px solid #81D4FA;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+@keyframes o2-pop {
+    0% { transform: scale(0) translate(0,0); opacity: 1; }
+    100% { transform: scale(1.5) translate(var(--tx), -60px); opacity: 0; }
+}
